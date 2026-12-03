@@ -198,7 +198,7 @@ def sparkle(cx, cy, r, color, extra=""):
 
 def hero(t):
     W, H, x, y, w, h = 1000, 280, 8, 8, 984, 264
-    status = "Open to freelance & product work"
+    status = "Open to full-time & freelance work"
     island_w = 24 + 9 + 11 + width(status, 14, bold=True) + 26
     left = 500 - island_w / 2
     defs = (
@@ -227,7 +227,7 @@ def hero(t):
         f'<text x="52" y="201" font-size="21" fill="{muted}">and small <tspan fill="{fg}" font-weight="600">native '
         "macOS apps</tspan>.</text>"
     )
-    services = ["LLM features & prompt pipelines", "Automation & internal tools", "Laravel apps, v1 to production",
+    services = ["LLM features & prompt pipelines", "Automation & internal tools", "Web apps, v1 to production",
                 "Native macOS utilities in Swift"]
     rows = [eyebrow(662, 98, "HIRE ME FOR", t["accent"])]
     for i, label in enumerate(services):
@@ -244,17 +244,18 @@ def hero(t):
         + island
         + text(50, 132, "Debi Kurnia", size=58, fill="url(#n)", weight=700, spacing=-1.6)
         + tagline
-        + eyebrow(52, 242, "FOUNDER OF OPUSTOCK · JAKARTA, INDONESIA", t["subtle"])
+        + eyebrow(52, 242, "AI AUTOMATION ENGINEER · FOUNDER OF OPUSTOCK · JAKARTA", t["subtle"])
         + "".join(rows)
     )
-    label = ("Debi Kurnia. I build AI web tools, the automation behind them, and small native macOS apps. "
-             "Founder of Opustock, Jakarta, Indonesia. Open to freelance and product work: LLM features and prompt "
-             "pipelines, automation and internal tools, Laravel apps from first version to production, and native "
-             "macOS utilities in Swift.")
+    label = ("Debi Kurnia, AI automation engineer. I build AI web tools, the automation behind them, and small native "
+             "macOS apps. Founder of Opustock, Jakarta, Indonesia. Open to full-time and freelance work: LLM features "
+             "and prompt pipelines, automation and internal tools, web apps from first version to production, and "
+             "native macOS utilities in Swift.")
     return svg(W, H, label, body, defs, PULSE_CSS)
 
 
-def opustock(t):
+def microstock(t):
+    """Microstock AI, the product Opustock runs (opustock.com is its maker's site since December 2026)."""
     W, H, x, y, w, h = 1000, 230, 8, 8, 984, 214
     ind = t["indigo"]
     defs = (
@@ -262,13 +263,18 @@ def opustock(t):
         f'<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse" x="8" y="8">'
         f'<path d="M24 0H0V24" fill="none" stroke="{t["fg"]}" stroke-opacity="{t["grid"]}"/></pattern>'
     )
-    logo = "".join(
-        f'<rect x="{44 + col * 11.5}" y="{72 + row * 11.5}" width="8" height="8" rx="2" '
-        f'fill="{ind if (row, col) == (0, 2) else t["fg"]}"/>'
-        for row in range(3) for col in range(3)
+    # Microstock AI's mark, ( / ), from its master on a 1024 grid (Microstock docs/design/logo.svg), cropped to
+    # the 640-unit square it fills and scaled to 34 px. The dark-theme colors are the ones its favicon uses.
+    ring, slash = ("#ffffff", "#6B7FF0") if t is THEMES["dark"] else ("#111111", "#2F45C8")
+    s = 34 / 640
+    logo = (
+        f'<g transform="translate({44 - 192 * s:.2f} {70 - 192 * s:.2f}) scale({s:.6f})">'
+        f'<path fill="{ring}" d="M463.71 260.6A256 256 0 0 0 355.82 714.84L389.82 571.72A136 136 0 0 1 429.72 403.72Z"/>'
+        f'<path fill="{ring}" d="M560.29 763.4A256 256 0 0 0 668.18 309.16L634.18 452.28A136 136 0 0 1 594.28 620.28Z"/>'
+        f'<path fill="{slash}" d="M528 192h120L496 832H376Z"/></g>'
     )
-    chip_row, _ = chips(t, 44, 182, ["XMETA", "XMOTION", "YOUR OWN AI KEY", "PROVIDER FAILOVER"], ind, size=11,
-                        mono=True, spacing=1.2, pad=10)
+    chip_row, _ = chips(t, 44, 182, ["DAILY FREE", "PREPAID CREDITS", "YOUR OWN API KEY", "4 AGENCIES"], ind,
+                        size=11, mono=True, spacing=1.2, pad=10)
     # A batch of thumbnails; the checks land one after another, like a run going through.
     hues = [(ind, t["accent"]), (t["blue"], ind), (t["accent"], t["blue"])]
     gradients, thumbs = [], []
@@ -296,19 +302,20 @@ def opustock(t):
         frame(t, x, y, w, h)
         + f'<g clip-path="url(#c)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#g)"/></g>'
         + eyebrow(44, 50, "NOW BUILDING", ind)
-        + text(930, 50, "OPUSTOCK.COM", size=12, fill=t["subtle"], weight=600, mono=True, spacing=1.8, anchor="end")
+        + text(930, 50, "MICROSTOCK.AI.ID", size=12, fill=t["subtle"], weight=600, mono=True, spacing=1.8,
+               anchor="end")
         + arrow(942, 39, t["subtle"])
         + logo
-        + text(86, 98, "opustock", size=33, fill=t["fg"], weight=700, spacing=-0.8)
-        + text(44, 140, "Batch work, made calm.", size=21, fill=t["fg"], weight=700)
-        + text(44, 166, "Metadata and motion prompts for whole batches, on your own AI key.", size=15.5,
+        + text(86, 98, "Microstock AI", size=33, fill=t["fg"], weight=700, spacing=-0.8)
+        + text(44, 140, "AI tools for safer stock uploads.", size=21, fill=t["fg"], weight=700)
+        + text(44, 166, "Titles and keywords screened for brands and logos, ready for four agencies.", size=15.5,
                fill=t["muted"])
         + chip_row
         + "".join(thumbs)
     )
-    label = ("Now building: Opustock, batch AI tools for stock and video creators. Batch work, made calm: metadata "
-             "and motion prompts for whole batches, on your own AI key. XMeta, XMotion, your own AI key in an "
-             "encrypted vault, and automatic failover between providers. opustock.com")
+    label = ("Now building: Microstock AI, AI tools for safer stock uploads. Titles and keywords screened for brand "
+             "names and logos, ready for Adobe Stock, Shutterstock, Vecteezy, and Dreamstime, with Daily Free, "
+             "prepaid credits, or your own API key. microstock.ai.id")
     css = "@keyframes ok{0%,8%{opacity:0;transform:scale(.4)}14%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}"
     return svg(W, H, label, body, defs, css)
 
@@ -475,7 +482,7 @@ def havus(t):
 
 
 def nyetok(t):
-    """Nyetok means stocking up. Laid out like Opustock's card, full width: the words on the left, and on the right a
+    """Nyetok means stocking up. Laid out like Microstock AI's card, full width: the words on the left, and on the right a
     shelf with a box per project and a glimpse of what's in each, Gunung Kerinci popping out of the newest, and an
     empty box for the next one."""
     W, H = 1000, 230
@@ -881,7 +888,7 @@ def ai_tiles(t):
 
 
 CARDS = {
-    "hero": hero, "opustock": opustock, "nyetok": nyetok, "havus": havus, "jambul": jambul,
+    "hero": hero, "microstock": microstock, "nyetok": nyetok, "havus": havus, "jambul": jambul,
     "korupsi": korupsi, "kerinci": kerinci,
     "btn-website": lambda t: button(t, "debikurnia.id", globe),
     "btn-linkedin": lambda t: button(t, "LinkedIn", linkedin),
