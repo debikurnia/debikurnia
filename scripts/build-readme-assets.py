@@ -151,21 +151,21 @@ SQUIRCLE = ("M396.64 100h230.72c103.83 0 155.75 0 195.41 20.21a185.4 185.4 0 0 1
             "924H396.64c-103.83 0-155.75 0-195.41-20.21a185.4 185.4 0 0 1-81.02-81.02C100 783.11 100 731.19 100 "
             "627.36V396.64c0-103.83 0-155.75 20.21-195.41a185.4 185.4 0 0 1 81.02-81.02C240.89 100 292.81 100 "
             "396.64 100Z")
-# Havus: an H split by a 70° cut, white on ink (design/AppIcon.svg in XNyetok/Havus).
+# Havus: an H split by a 70° cut, white on ink (design/AppIcon.svg in Nyetokid/Havus).
 HAVUS_H = "M288 288H392V464H514.57L482.54 552H392V728H288ZM736 736H632V560H509.43L541.46 472H632V296H736Z"
 HAVUS_INK = "#0b0b0c"
 # Nyetok: an N split by the same cut, white on magenta (design/logo.svg in the Nyetok website).
 NYETOK_N = ("M288 728V288h104l129.98 151.64-40.88 112.31L392 448v280ZM736 296v440H632L502.02 584.36l40.88-112.31L632 "
             "576V296Z")
 NYETOK_MAGENTA = "#d6006f"
-# Korupsi: a gold envelope with a red seal (public/favicon.svg in XNyetok/korupsi), drawn at its own size, 38 by 25.
+# Korupsi: a gold envelope with a red seal (public/favicon.svg in Nyetokid/korupsi), drawn at its own size, 38 by 25.
 KORUPSI_ENVELOPE = ('<rect width="38" height="25" rx="4" fill="#e3b04b"/><path d="M2 3.5L19 15.5L36 3.5" fill="none" '
                     'stroke="#a87b23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
                     '<circle cx="19" cy="19" r="4.6" fill="#d9483b"/>')
 # Jambul: SwiftUI's orange and cyan as the island's dark appearance draws them, the timer's and Keep Awake's colors.
 JAMBUL_ORANGE = "#ff9f0a"
 JAMBUL_CYAN = "#64d2ff"
-# Jelajah Kerinci: Gunung Kerinci over green hills (icons/icon.svg in XNyetok/Kerinciku), on its 512-unit grid; the
+# Jelajah Kerinci: Gunung Kerinci over green hills (icons/icon.svg in Nyetokid/Kerinciku), on its 512-unit grid; the
 # mountain's foot spans 36 to 476 at y 380.
 KERINCI_MOUNTAIN = ('<path d="M36 380L228 150Q256 130 284 150L476 380z" fill="#5f7d8c"/>'
                     '<path d="M228 150Q256 130 284 150L326 200L294 186L268 218L240 182L194 206z" fill="#c9d6dc"/>'
