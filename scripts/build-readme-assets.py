@@ -323,7 +323,7 @@ def microstock(t):
 APP = (500, 310)  # half-width card with a picture on top
 
 
-def app_card(t, name, art, desc, stat, labels, *, kicker="OPEN SOURCE · MACOS · MIT", color=None, badge=None):
+def app_card(t, name, art, desc, stat, labels, *, kicker="FREE · MACOS · NO ACCOUNT", color=None, badge=None):
     """`badge` is a small green tag right of the name."""
     color = color or t["accent"]
     chip_row, _ = chips(t, 36, 258, labels, color, size=12, pad=10, ink=t["fg"])
@@ -399,7 +399,7 @@ def jambul(t):
     body = app_card(t, "Jambul", art, "A Dynamic Island for the MacBook notch.",
                     "Aims for about 0% CPU idle, under 30 MB.",
                     ["Timer", "Keep Awake", "AI usage limits", "Claude Code sessions"])
-    label = ("Jambul, open source macOS app under the MIT license: a Dynamic Island for the MacBook notch, with a "
+    label = ("Jambul, free macOS app: a Dynamic Island for the MacBook notch, with a "
              "timer whose dial shrinks like a kitchen timer's, Keep Awake and its pair of eyes, battery peeks, your AI "
              "usage limits and which Claude Code sessions are working, waiting for you or done. It aims for about 0% "
              "CPU while idle and less than 30 MB of memory.")
@@ -473,7 +473,7 @@ def havus(t):
     body = app_card(t, "Havus", "".join(art), "A Mac cleaner that minds its own business.",
                     "In my test: 1.5 MB app, about 34 MB idle.",
                     ["Developer junk", "Uninstaller", "Disk map", "Trash first"])
-    label = ("Havus, open source macOS app under the MIT license: a lightweight Mac cleaner that minds its own "
+    label = ("Havus, free macOS app: a lightweight Mac cleaner that minds its own "
              "business. It clears caches, logs and developer junk, uninstalls apps with their leftovers, finds large "
              "files you rarely open, maps what fills your disk and turns off programs that start on their own, and "
              "everything goes to the Trash first. It goes online only to check for updates, and only if you turn "
@@ -545,7 +545,7 @@ def nyetok(t):
         "@keyframes tw{0%,100%{opacity:.3;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}"
         ".tw{animation:tw 2.6s ease-in-out infinite both}"
     )
-    chip_row, _ = chips(t, 44, 182, ["OPEN SOURCE", "MIT LICENSE", "FREE", "NO ACCOUNT"], magenta, size=11,
+    chip_row, _ = chips(t, 44, 182, ["FREE", "NO ACCOUNT", "SMALL & LIGHT"], magenta, size=11,
                         mono=True, spacing=1.2, pad=10)
     body = (
         frame(t, 8, 8, W - 16, H - 16)
@@ -559,8 +559,8 @@ def nyetok(t):
         + chip_row
         + art
     )
-    label = ("Nyetok, the home of my open source apps, at nyetok.id: small apps that are actually useful. Mac apps "
-             "and browser games, MIT-licensed and made in Indonesia; free, with no account.")
+    label = ("Nyetok, the home of my apps, at nyetok.id: small apps that are actually useful. Mac apps and browser "
+             "games, made in Indonesia; free, with no account.")
     return svg(W, H, label, body, css=css)
 
 
