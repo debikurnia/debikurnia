@@ -158,7 +158,8 @@ HAVUS_INK = "#0b0b0c"
 NYETOK_N = ("M288 728V288h104l129.98 151.64-40.88 112.31L392 448v280ZM736 296v440H632L502.02 584.36l40.88-112.31L632 "
             "576V296Z")
 NYETOK_MAGENTA = "#d6006f"
-# Korupsi: a gold envelope with a red seal (public/favicon.svg in Nyetokidgame/korupsi), drawn at its own size, 38 by 25.
+# Korupsi: a gold envelope with a red seal (public/favicon.svg in Nyetokidgame/korupsi), drawn at its own size,
+# 38 by 25.
 KORUPSI_ENVELOPE = ('<rect width="38" height="25" rx="4" fill="#e3b04b"/><path d="M2 3.5L19 15.5L36 3.5" fill="none" '
                     'stroke="#a87b23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
                     '<circle cx="19" cy="19" r="4.6" fill="#d9483b"/>')
@@ -740,13 +741,13 @@ def korupsi(t):
         ".slam{animation:slam 3.2s ease-in-out infinite}"
     )
     body = app_card(t, "Korupsi", window, "Climb a bureaucracy, one office at a time.",
-                    "Pixel art drawn in code, about 28 KB gzipped.",
+                    "Pixel art drawn in code, about 36 KB gzipped.",
                     ["Run, jump, dash", "Ten titles to earn", "Touch controls"],
                     kicker="OPEN SOURCE · BROWSER GAME · MIT")
     label = ("Korupsi, open source browser game under the MIT license: a pixel-art platformer about climbing a "
              "bureaucracy, one office at a time, with the audit team already in the lobby. Run, jump and dash past "
              "the auditors and the stamps, pick up envelopes on the way, and earn one of ten titles. The pixel art is "
-             "drawn in code, the whole game is about 28 KB gzipped, and it plays on phones too.")
+             "drawn in code, the whole game is about 36 KB gzipped, and it plays on phones too.")
     return svg(*APP, label, body, clip, css)
 
 
@@ -825,12 +826,13 @@ def kerinci(t):
         ".drift{animation:drift 6s ease-in-out infinite}"
     )
     body = app_card(t, "Jelajah Kerinci", window, "A map game for young kids about Kerinci, Sumatra.",
-                    "About 150 KB, and it plays offline.", ["Five mini-games", "Stamps to collect", "Kerinci words"],
+                    "About 165 KB plus 1.2 MB of sound, and it plays offline.",
+                    ["Five mini-games", "Stamps to collect", "Kerinci words"],
                     kicker="OPEN SOURCE · BROWSER GAME · MIT", badge="NEW")
     label = ("Jelajah Kerinci, new open source browser game under the MIT license: young children explore a map of "
              "Kerinci, Sumatra, play a short mini-game at each place and collect stamps, each opening a fact and a "
-             "word in the Kerinci language. Five places are playable so far. About 150 KB, made for phones held "
-             "upright, and it plays offline after one visit.")
+             "word in the Kerinci language. Five places are playable so far. About 165 KB plus 1.2 MB of sound, made "
+             "for phones held upright, and it plays offline after one visit.")
     return svg(*APP, label, body, clip, css)
 
 
