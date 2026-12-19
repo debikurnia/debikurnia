@@ -145,7 +145,7 @@ PULSE_CSS = (
     ".pulse{opacity:0;animation:pulse 2.4s ease-out infinite}"
 )
 
-# The rounded square that the Havus icon and the Nyetok logo share, on their 1024-unit grid (it spans 100 to 924).
+# The rounded square of the Havus icon, on its 1024-unit grid (it spans 100 to 924).
 SQUIRCLE = ("M396.64 100h230.72c103.83 0 155.75 0 195.41 20.21a185.4 185.4 0 0 1 81.02 81.02C924 240.89 924 292.81 924 "
             "396.64v230.72c0 103.83 0 155.75-20.21 195.41a185.4 185.4 0 0 1-81.02 81.02C783.11 924 731.19 924 627.36 "
             "924H396.64c-103.83 0-155.75 0-195.41-20.21a185.4 185.4 0 0 1-81.02-81.02C100 783.11 100 731.19 100 "
@@ -154,9 +154,11 @@ SQUIRCLE = ("M396.64 100h230.72c103.83 0 155.75 0 195.41 20.21a185.4 185.4 0 0 1
 # Havus: an H split by a 70° cut, white on ink (design/AppIcon.svg in Nyetokid/Havus).
 HAVUS_H = "M288 288H392V464H514.57L482.54 552H392V728H288ZM736 736H632V560H509.43L541.46 472H632V296H736Z"
 HAVUS_INK = "#0b0b0c"
-# Nyetok: an N split by the same cut, white on magenta (design/logo.svg in the Nyetok website).
-NYETOK_N = ("M288 728V288h104l129.98 151.64-40.88 112.31L392 448v280ZM736 296v440H632L502.02 584.36l40.88-112.31L632 "
-            "576V296Z")
+# Nyetok: an N read as code, two stems and a magenta backslash between them, |\| (design/logo.svg in the Nyetok
+# website), on the 1024 grid. Like the site's Logo component, the mark has no plate and is cropped to the 640-unit square
+# at 192, 192.
+NYETOK_STEMS = '<rect x="224" y="256" width="120" height="512"/><rect x="680" y="256" width="120" height="512"/>'
+NYETOK_SLASH = "M376 192h120l152 640H528Z"
 NYETOK_MAGENTA = "#d6006f"
 # Korupsi: a gold envelope with a red seal (public/favicon.svg in Nyetokidgame/korupsi), drawn at its own size,
 # 38 by 25.
@@ -180,6 +182,23 @@ def logo(t, x, y, size, tile, glyph, *, edge=False):
               if edge and t["icon_edge"] else "")
     return (f'<g transform="translate({x:g} {y:g}) scale({k:.5f}) translate(-100 -100)">'
             f'<path d="{SQUIRCLE}" fill="{tile}"{stroke}/><path d="{glyph}" fill="#fff"/></g>')
+
+
+def nyetok_mark(x, y, size, stem):
+    """The Nyetok mark, top-left corner of its crop at x, y: `stem` for the stems (the card's text color), magenta for
+    the backslash."""
+    k = size / 640
+    return (f'<g transform="translate({x:g} {y:g}) scale({k:.5f}) translate(-192 -192)">'
+            f'<g fill="{stem}">{NYETOK_STEMS}</g><path d="{NYETOK_SLASH}" fill="{NYETOK_MAGENTA}"/></g>')
+
+
+def nyetok_sticker(x, y, size):
+    """The sticker on a Nyetok box, as in the hero drawing on nyetok.id (DeskArt.astro): a 20-unit rounded square
+    outlined in magenta with |\\| in three magenta strokes, tilted 8°. x, y is its top-left corner before the tilt."""
+    k = size / 20
+    return (f'<g transform="rotate(-8 {x + size / 2:g} {y + size / 2:g}) translate({x:g} {y:g}) scale({k:g})" '
+            f'fill="none" stroke="{NYETOK_MAGENTA}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect width="20" height="20" rx="5"/><path d="M4.5 15V5M15.5 15V5M8 3.5l4 13"/></g>')
 
 
 def sparkle(cx, cy, r, color, extra=""):
@@ -509,7 +528,7 @@ def nyetok(t):
                  f'stroke="{t["border"]}"{plate_dash}/>'
                  + text(x + bw / 2 + 0.6, top + 34.3, label, size=10.5, fill=t["subtle"] if dashed else ink,
                         weight=700, mono=True, spacing=1.2, anchor="middle"))
-        stamp = "" if dashed else logo(t, x + bw - 17, top + bh - 17, 11, NYETOK_MAGENTA, NYETOK_N)
+        stamp = "" if dashed else nyetok_sticker(x + bw - 17, top + bh - 17, 11)
         return rim + contents + front + plate + stamp
 
     # Havus: its icon, leaning out of the box.
@@ -553,7 +572,7 @@ def nyetok(t):
         + eyebrow(44, 50, "HOME OF MY APPS", magenta)
         + text(930, 50, "NYETOK.ID", size=12, fill=t["subtle"], weight=600, mono=True, spacing=1.8, anchor="end")
         + arrow(942, 39, t["subtle"])
-        + logo(t, 44, 72, 30, NYETOK_MAGENTA, NYETOK_N)
+        + nyetok_mark(44, 72, 30, ink)
         + text(85, 98, "Nyetok", size=33, fill=ink, weight=700, spacing=-0.8)
         + text(44, 140, "Small apps that are actually useful.", size=21, fill=ink, weight=700)
         + text(44, 166, "Mac apps and browser games, made in Indonesia.", size=15.5, fill=t["muted"])
