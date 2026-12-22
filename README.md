@@ -1,6 +1,6 @@
 <!-- Edit the artwork in scripts/build-readme-assets.py, then run python3 scripts/build-readme-assets.py. -->
 
-<a href="https://debikurnia.id/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg"><img src="assets/readme/hero-light.svg" width="100%" align="top" alt="Debi Kurnia, AI automation engineer"></picture></a>
+<a href="https://debikurnia.id/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg"><img src="assets/readme/hero-light.svg" width="100%" align="top" alt="AI Automation Engineer"></picture></a>
 
 I founded [ElysiumX](https://elysiumx.org/), the independent AI studio behind [Opustock](https://opustock.com/). I also make free apps and games at [Nyetok](https://nyetok.id/).
 

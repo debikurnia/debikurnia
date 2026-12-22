@@ -20,9 +20,9 @@ from fontTools.ttLib import TTFont
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 OUT = ASSETS / "readme"
 THEMES = {
-    "light": dict(bg="#f6f8fa", center="#ffffff", edge="#d1d9e0", ink="#1f2328", text="#424a53",
+    "light": dict(bg="#f6f8fa", center="#ffffff", edge="#d1d9e0", ink="#1f2328",
                   code="#354055", accent="#6e40c9", spark="#8250df", primary="#6e40c9"),
-    "dark": dict(bg="#0d1117", center="#05060b", edge="#30363d", ink="#f0f6fc", text="#c9d1d9",
+    "dark": dict(bg="#0d1117", center="#05060b", edge="#30363d", ink="#f0f6fc",
                  code="#d9e4f5", accent="#bc8cff", spark="#a371f7", primary="#6e40c9"),
 }
 FONTS = {weight: TTFont(ASSETS / "fonts" / f"OpenMono-{weight}.woff2") for weight in ("Regular", "Medium")}
@@ -174,15 +174,25 @@ def hero(art):
     css = (f"@keyframes fall{{from{{transform:translateY(0)}}to{{transform:translateY({FALL}px)}}}}"
            f".rain{{animation:fall 8s steps({FALL // 10}) infinite}}"
            "@keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}.wave{animation:glow 6s ease-in-out infinite}")
-    small = f".role{{transform-origin:{CX}px {CY + 44}px;transform:scale(1.32)}}"
+    small = ".narrow{display:inline}.wide{display:none}"
+
+    def role_line(label, y, size, spacing):
+        # Center the entire line before drawing its first word in purple.
+        first, rest = label.split(" ", 1)
+        step = size * .6 + spacing
+        x = CX - (len(label) * step - spacing) / 2
+        return (art.text(x, y, first, size, t["accent"], spacing=spacing)
+                + art.text(x + (len(first) + 1) * step, y, rest, size, t["ink"], spacing=spacing))
+
+    title = "AI Automation Engineer"
+    top, bottom = title.upper().rsplit(" ", 1)
     body = ('<rect width="100%" height="100%" rx="7" fill="url(#field)"/>'
             '<rect width="100%" height="100%" fill="url(#halo)"/>'
             + rain(art, rng) + orbit(art, rng) + dust(t, rng)
-            + art.text(CX, CY + 9, "DEBI KURNIA", 76, t["ink"], spacing=3.5, center=True)
-            + f'<g class="role"><rect x="288" y="{CY + 38}" width="9" height="9" fill="{t["accent"]}"/>'
-            + art.text(314, CY + 50, "AI AUTOMATION ENGINEER", 22, t["text"], spacing=3.2, weight="Regular")
-            + '</g>')
-    return art.svg(HERO_HEIGHT, "Debi Kurnia, AI automation engineer", body, defs=defs, css=css, small=small)
+            + '<g class="wide">' + role_line(title.upper(), CY + 13, 37, 1.15) + '</g>'
+            + '<g class="narrow" display="none">' + role_line(top, CY - 7, 53, 1.9)
+            + art.text(CX, CY + 44, bottom, 53, t["ink"], spacing=1.9, center=True) + '</g>')
+    return art.svg(HERO_HEIGHT, title, body, defs=defs, css=css, small=small)
 
 
 def arrow(x, y, size, color):
